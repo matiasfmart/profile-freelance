@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Firma de mail - Matías Martínez</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { background:#f7f4ed; font-family:'Bricolage Grotesque', Arial, sans-serif; margin:0; padding:32px 16px; color:#17221e; }
+  .guia { max-width:640px; margin:0 auto 24px; background:#fff; border:1px solid #cfdbd2; border-radius:14px; padding:20px 24px; font-size:14px; line-height:1.55; }
+  .guia h1 { font-size:18px; margin:0 0 8px; letter-spacing:-0.3px; }
+  .guia ol { margin:8px 0 0; padding-left:20px; }
+  .guia code { font-family:'DM Mono', monospace; background:#f1f3ee; padding:1px 5px; border-radius:4px; font-size:12px; }
+  .lienzo { max-width:640px; margin:0 auto; background:#fff; border:1px solid #cfdbd2; border-radius:14px; padding:28px 24px; }
+  .etiqueta { font-family:'DM Mono', monospace; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#617068; margin:0 0 16px; }
+  .etiqueta:before { content:"● "; color:#e96137; }
+  #copiar { font-family:'Bricolage Grotesque', Arial, sans-serif; background:#ddff42; color:#17221e; border:0; border-radius:8px; padding:10px 18px; font-size:15px; font-weight:700; cursor:pointer; margin:4px 0 6px; transition:scale 160ms cubic-bezier(.23,1,.32,1), background-color 200ms ease; }
+  @media (hover:hover) and (pointer:fine) { #copiar:hover { background:#cdf02f; } }
+  #copiar:active { scale:.97; }
+  #ok { font-family:'DM Mono', monospace; font-size:12px; color:#173e35; margin-left:10px; }
+</style>
+</head>
+<body>
+
+<div class="guia">
+  <h1>Cómo poner esta firma en Gmail</h1>
+  <button id="copiar" onclick="copiarFirma()">Copiar firma</button>
+  <span id="ok"></span>
+  <ol>
+    <li>Tocá <strong>Copiar firma</strong>.</li>
+    <li>En Gmail, andá a <strong>Configuración → Ver todos los ajustes → Firma</strong>.</li>
+    <li>Borrá todo lo que haya en la caja de la firma y pegá con <code>Cmd+V</code> (o <code>Ctrl+V</code>).</li>
+    <li>Bajá hasta el final de la página y tocá <strong>Guardar cambios</strong>.</li>
+  </ol>
+  <p style="margin:10px 0 0;color:#617068;font-size:13px;">Si el botón no funciona, seleccioná la firma de la vista previa con el mouse y copiala con <code>Cmd+C</code>. Nunca pegues el código: Gmail lo muestra como texto.</p>
+</div>
+
+<div class="lienzo">
+<p class="etiqueta">Vista previa</p>
+
+<div id="firma">
+<!-- ===== FIRMA: copiar desde acá ===== -->
+<table cellpadding="0" cellspacing="0" border="0" style="font-family:'Bricolage Grotesque','Helvetica Neue',Helvetica,Arial,sans-serif;color:#17221e;border-collapse:collapse;">
+  <tr>
+    <!-- Foto -->
+    <td valign="top" width="80" style="width:80px;min-width:80px;padding-right:16px;">
+      <img src="https://avatars.githubusercontent.com/u/72563373?v=4&amp;s=160" width="74" height="74" alt="Matías Martínez" style="display:block;width:74px;height:74px;min-width:74px;max-width:74px;border:3px solid #ddff42;border-radius:50%;background:#173e35;">
+    </td>
+
+    <!-- Datos -->
+    <td valign="top" style="border-left:1px solid #cfdbd2;padding-left:18px;">
+      <div style="font-family:'Bricolage Grotesque','Helvetica Neue','Bahnschrift','Roboto Condensed','Arial Narrow',sans-serif-condensed,Arial,sans-serif;font-stretch:condensed;font-variation-settings:'opsz' 96,'wdth' 100;font-size:26px;font-weight:700;letter-spacing:-0.03em;color:#17221e;line-height:1;margin:0;">Matías Martínez</div>
+      <div style="font-size:13px;color:#4b5a53;line-height:1.4;margin:4px 0 2px;">Páginas web y soluciones informáticas para comercios</div>
+      <div style="font-family:'DM Mono','SFMono-Regular',Menlo,Consolas,monospace;font-size:12px;color:#617068;line-height:1.7;margin:0 0 12px;"><a href="https://wa.me/5491131060429" style="display:inline-block;white-space:nowrap;margin-right:16px;color:#617068;text-decoration:none;">11&nbsp;3106&#8209;0429</a><a href="mailto:matiasfmart@gmail.com" style="display:inline-block;white-space:nowrap;color:#617068;text-decoration:none;">matiasfmart@gmail.com</a></div>
+
+      <!-- Acción principal -->
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+        <tr>
+          <td style="background:#ddff42;border-radius:8px;">
+            <a href="https://wa.me/5491131060429" style="display:block;padding:8px 14px;text-decoration:none;color:#17221e;font-size:13px;font-weight:700;white-space:nowrap;">
+              <img src="https://wsrv.nl/?url=cdn.simpleicons.org/whatsapp/17221e&amp;output=png&amp;w=72&amp;h=72" width="16" height="16" alt="WhatsApp" style="display:inline-block;vertical-align:-3px;border:0;margin-right:7px;">Escribime por WhatsApp
+            </a>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Links secundarios -->
+      <div style="margin-top:10px;font-size:12px;line-height:1.9;">
+        <a href="https://profile-freelance.onrender.com" style="display:inline-block;white-space:nowrap;margin-right:18px;color:#17221e;text-decoration:none;font-weight:600;"><img src="https://img.icons8.com/ios-filled/100/17221e/globe.png" width="13" height="13" alt="" style="display:inline-block;vertical-align:-2px;border:0;margin-right:6px;">Mirá cómo trabajo &#8599;</a>        <a href="https://www.tiktok.com/@matijson" style="display:inline-block;white-space:nowrap;color:#17221e;text-decoration:none;font-weight:600;"><img src="https://wsrv.nl/?url=cdn.simpleicons.org/tiktok/17221e&amp;output=png&amp;w=72&amp;h=72" width="13" height="13" alt="" style="display:inline-block;vertical-align:-2px;border:0;margin-right:6px;">Mis videos en TikTok &#8599;</a>
+      </div>
+    </td>
+  </tr>
+</table>
+<!-- ===== FIRMA: copiar hasta acá ===== -->
+</div>
+
+</div>
+<script>
+function copiarFirma(){
+  var el=document.getElementById('firma');
+  var ok=document.getElementById('ok');
+  function viaSeleccion(){
+    var r=document.createRange(); r.selectNodeContents(el);
+    var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    var hecho=false; try{ hecho=document.execCommand('copy'); }catch(e){}
+    sel.removeAllRanges();
+    ok.textContent = hecho ? '✓ Copiada. Ahora pegala en Gmail.' : 'No se pudo copiar: seleccionala con el mouse y usá Cmd+C.';
+  }
+  try{
+    var html=el.innerHTML;
+    var item=new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})});
+    navigator.clipboard.write([item]).then(function(){ ok.textContent='✓ Copiada. Ahora pegala en Gmail.'; }, viaSeleccion);
+  }catch(e){ viaSeleccion(); }
+}
+</script>
+</body>
+</html>

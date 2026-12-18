@@ -15,21 +15,12 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
 document.getElementById('year').textContent = new Date().getFullYear();
 
-document.querySelectorAll('a[href^="#"]').forEach((link) => {
-  link.addEventListener('click', (event) => {
-    const target = document.querySelector(link.getAttribute('href'));
-    if (!target) return;
-    event.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth' });
-  });
-});
-
 const progressBar = document.getElementById('scroll-progress');
 const scrollMilestones = new Set();
 const updateProgress = () => {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-  progressBar.style.width = `${progress}%`;
+  progressBar.style.transform = `scaleX(${progress / 100})`;
   [25, 50, 75, 100].forEach((milestone) => {
     if (progress >= milestone && !scrollMilestones.has(milestone)) {
       scrollMilestones.add(milestone);
@@ -41,7 +32,7 @@ document.addEventListener('scroll', updateProgress, { passive: true });
 updateProgress();
 
 const mobileCta = document.querySelector('[data-mobile-cta]');
-const intentLabels = { general: 'Contame que pasa', urgent: 'Resolver algo urgente', automation: 'Automatizar una tarea', system: 'Ver una solucion', discovery: 'Buscar una mejora' };
+const intentLabels = { general: 'Contame qué pasa', urgent: 'Resolver algo urgente', automation: 'Automatizar una tarea', system: 'Ver una solución', discovery: 'Buscar una mejora' };
 document.querySelectorAll('.wa-link').forEach((link) => {
   link.addEventListener('click', () => {
     const intent = link.dataset.intent || 'general';
@@ -78,7 +69,7 @@ document.querySelectorAll('.symptom').forEach((symptom) => {
     else selectedSymptoms.delete(symptom.textContent.trim());
     symptomResult.hidden = selectedSymptoms.size === 0;
     if (selectedSymptoms.size && diagnosisLink) {
-      const text = `Hola Matias, identifique estas situaciones en mi negocio: ${[...selectedSymptoms].join(' ')} Quiero contarte el proceso.`;
+      const text = `Hola Matías, identifiqué estas situaciones en mi negocio: ${[...selectedSymptoms].join(' ')} Quiero contarte el proceso.`;
       diagnosisLink.href = `https://wa.me/5491131060429?text=${encodeURIComponent(text)}`;
       track('symptom_selected', { count: selectedSymptoms.size });
     }
@@ -141,13 +132,14 @@ document.querySelectorAll('.project-actions a, .github-link').forEach((link) => 
   link.addEventListener('click', () => track(link.classList.contains('action-live') ? 'case_demo_opened' : 'case_repo_opened', { project: link.closest('.project')?.querySelector('h3')?.textContent.trim() || 'GitHub' }));
 });
 
-const canHover = window.matchMedia('(pointer: fine)').matches;
-if (canHover) {
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (canHover && !reduceMotion) {
   document.querySelectorAll('.floating-whatsapp').forEach((el) => {
     el.addEventListener('mousemove', (event) => {
       const rect = el.getBoundingClientRect();
-      el.style.transform = `translate(${(event.clientX - rect.left - rect.width / 2) * 0.18}px, ${(event.clientY - rect.top - rect.height / 2) * 0.18}px)`;
+      el.style.translate = `${(event.clientX - rect.left - rect.width / 2) * 0.18}px ${(event.clientY - rect.top - rect.height / 2) * 0.18}px`;
     });
-    el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    el.addEventListener('mouseleave', () => { el.style.translate = ''; });
   });
 }
